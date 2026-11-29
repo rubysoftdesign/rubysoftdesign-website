@@ -319,7 +319,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
 
                       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 justify-end">
                         <a
-                          href={`https://wa.me/?text=${whatsappText}`}
+                          href={`https://wa.me/917810841671?text=${whatsappText}`}
                           target="_blank"
                           rel="noreferrer"
                           className="rounded-full bg-[#16A34A]/10 border border-[#16A34A]/30 hover:bg-[#16A34A] text-[#16A34A] hover:text-white px-5 py-3 text-xs sm:text-sm font-medium text-center transition-colors"

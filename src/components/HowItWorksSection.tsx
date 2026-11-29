@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { TextReveal } from './TextReveal';
 
 const PROCESS_STEPS = [
   {
@@ -46,11 +47,17 @@ export const HowItWorksSection: React.FC<{ onOpenInquiry: () => void }> = ({
         {/* Section Header */}
         <div className="max-w-[740px] mx-auto text-center mb-14">
           <h2 className="text-3xl sm:text-5xl font-medium leading-[1.08] tracking-heading text-[#242124] mb-4">
-            From Your Idea to <span className="text-[#DB0F27]">Reality.</span>
+            <TextReveal text="From Your Idea to" highlightText="Reality." />
           </h2>
-          <p className="text-base sm:text-lg text-[#5D575D] leading-relaxed">
+          <motion.p
+            initial={{ opacity: 0, filter: 'blur(8px)', y: 10 }}
+            whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="text-base sm:text-lg text-[#5D575D] leading-relaxed"
+          >
             A simple, transparent process from your idea to launch.
-          </p>
+          </motion.p>
         </div>
 
         {/* 5-Step Process Cards with Animated Micro-Infographics */}

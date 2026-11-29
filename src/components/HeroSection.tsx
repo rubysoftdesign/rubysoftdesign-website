@@ -1,9 +1,11 @@
 import React, { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LedHardwareBoard } from './LedHardwareBoard';
 import { ServiceInfographicCard, InfographicType } from './ServiceInfographicCard';
 import { InteractiveDotCanvas } from './InteractiveDotCanvas';
+import { TextReveal } from './TextReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -110,42 +112,29 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
           <LedHardwareBoard pattern="ruby-r" size="hero" />
         </div>
 
-        {/* Masked Word-Drop H1 Typography */}
-        <h1 className="max-w-[820px] text-[34px] sm:text-[46px] lg:text-[54px] font-medium leading-[1.06] tracking-display text-[#242124] flex flex-wrap justify-center gap-x-[0.26em] gap-y-0.5">
-          {HERO_WORDS.map((word, idx) => (
-            <React.Fragment key={word.text + idx}>
-              {idx === 2 && <span className="basis-full h-0" aria-hidden="true" />}
-              <span className="inline-block overflow-hidden pb-1.5 -mb-1.5">
-                <span
-                  className={`animate-word-drop ${
-                    word.highlight ? 'text-[#DB0F27]' : 'text-[#242124]'
-                  }`}
-                  style={{
-                    animationDelay: `${0.32 + idx * 0.055}s`,
-                  }}
-                >
-                  {word.text}
-                </span>
-              </span>
-            </React.Fragment>
-          ))}
+        {/* Letter-by-Letter Blur Reveal H1 Typography */}
+        <h1 className="max-w-[820px] text-[34px] sm:text-[46px] lg:text-[54px] font-medium leading-[1.06] tracking-display text-[#242124] flex flex-wrap justify-center">
+          <TextReveal
+            text="AI-Powered Software"
+            highlightText="Development"
+            delay={0.35}
+          />
         </h1>
 
         {/* Subheadline */}
-        <p
-          className="mt-3 max-w-[640px] text-sm sm:text-lg text-[#5D575D] leading-relaxed"
-          style={{
-            animation: 'word-drop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.72s backwards',
-          }}
-        >
-          From stunning websites to powerful web applications, we build digital solutions that help your business move forward.
+        <p className="mt-3 max-w-[640px] text-sm sm:text-lg text-[#5D575D] leading-relaxed">
+          <TextReveal
+            text="From stunning websites to powerful web applications, we build digital solutions that help your business move forward."
+            delay={0.95}
+            charDelay={0.005}
+          />
         </p>
 
         {/* Left Hardware LED Pricing Board + Right Capability Pills & Actions */}
         <div
           className="mt-6 w-full max-w-[780px] flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10"
           style={{
-            animation: 'word-drop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.85s backwards',
+            animation: 'word-drop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.45s backwards',
           }}
         >
           {/* Left: Tilted ₹10,000 Hardware LED Board */}
@@ -188,7 +177,7 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
           href="#services"
           className="mt-6 inline-flex flex-col items-center gap-1.5 group cursor-pointer"
           style={{
-            animation: 'word-drop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.05s backwards',
+            animation: 'word-drop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.85s backwards',
           }}
         >
           <div className="w-6 h-10 rounded-full border-2 border-[#242124]/25 group-hover:border-[#DB0F27] flex justify-center pt-2 transition-colors duration-300">
@@ -212,18 +201,22 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
                 key={item.code}
                 className="hero-tunnel-statement grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center"
               >
-                <div
+                <motion.div
+                  initial={{ opacity: 0, filter: 'blur(8px)', y: 14 }}
+                  whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
                   className={`md:col-span-7 flex flex-col ${
                     isEven ? 'md:order-2' : 'md:order-1'
                   }`}
                 >
                   <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.1] tracking-heading text-[#242124] mb-3">
-                    {item.title}
+                    <TextReveal text={item.title} className="!justify-start" />
                   </h2>
                   <p className="text-base sm:text-xl text-[#5D575D] leading-relaxed max-w-[520px]">
                     {item.description}
                   </p>
-                </div>
+                </motion.div>
 
                 <div
                   className={`md:col-span-5 ${

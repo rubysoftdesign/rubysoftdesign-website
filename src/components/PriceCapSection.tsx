@@ -1,5 +1,7 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { LedHardwareBoard } from './LedHardwareBoard';
+import { TextReveal } from './TextReveal';
 
 export const PriceCapSection: React.FC<{ onOpenInquiry: () => void }> = ({
   onOpenInquiry,
@@ -11,8 +13,10 @@ export const PriceCapSection: React.FC<{ onOpenInquiry: () => void }> = ({
     >
       <div className="max-w-[920px] mx-auto flex flex-col items-center">
         <h2 className="text-3xl sm:text-5xl lg:text-[56px] font-medium leading-[1.08] tracking-display text-[#242124] max-w-[780px] mb-10">
-          Your Project Will
-          <span className="block text-[#DB0F27]">Never Cost More Than</span>
+          <TextReveal
+            text="Your Project Will"
+            highlightText="Never Cost More Than"
+          />
         </h2>
 
         {/* Tilted LED Hardware Card (₹10,000) */}
@@ -25,7 +29,11 @@ export const PriceCapSection: React.FC<{ onOpenInquiry: () => void }> = ({
         </div>
 
         <p className="text-base sm:text-xl text-[#5D575D] leading-relaxed max-w-[580px] mb-9">
-          Crystal-clear pricing with zero hidden fees, zero scope-creep surprises, and full delivery before you pay.
+          <TextReveal
+            text="Crystal-clear pricing with zero hidden fees, zero scope-creep surprises, and full delivery before you pay."
+            delay={0.15}
+            charDelay={0.006}
+          />
         </p>
 
         <button

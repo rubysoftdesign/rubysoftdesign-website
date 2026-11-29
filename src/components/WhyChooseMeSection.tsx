@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { TextReveal } from './TextReveal';
 
 export const WhyChooseMeSection: React.FC<{ onOpenInquiry: () => void }> = ({
   onOpenInquiry,
@@ -16,15 +17,21 @@ export const WhyChooseMeSection: React.FC<{ onOpenInquiry: () => void }> = ({
         <div className="max-w-[1100px] mx-auto">
           <div className="max-w-[720px] mx-auto text-center mb-14">
             <h2 className="text-3xl sm:text-5xl font-medium leading-[1.08] tracking-heading text-[#242124] mb-4">
-              Why choose <span className="text-[#DB0F27]">RubySoft</span>
+              <TextReveal text="Why choose" highlightText="RubySoft" />
             </h2>
-            <p className="text-base sm:text-lg text-[#5D575D] leading-relaxed">
+            <motion.p
+              initial={{ opacity: 0, filter: 'blur(8px)', y: 10 }}
+              whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="text-base sm:text-lg text-[#5D575D] leading-relaxed"
+            >
               Direct developer access, fast turnaround, and zero upfront risk.
-            </p>
+            </motion.p>
           </div>
 
-          {/* 3-Card Bento Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* 4-Card Bento Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Card 1: Direct Founder Access */}
             <div className="rounded-3xl bg-white/90 backdrop-blur-md border border-[#242124]/12 p-7 sm:p-8 shadow-[0_20px_50px_rgba(36,33,36,0.05)] flex flex-col justify-between gap-6 group hover:border-[#DB0F27]/40 transition-colors duration-300">
               <div className="rounded-2xl bg-[#FAF8F9] border border-[#242124]/10 p-5 space-y-3">
@@ -131,6 +138,42 @@ export const WhyChooseMeSection: React.FC<{ onOpenInquiry: () => void }> = ({
                 </h3>
                 <p className="text-sm sm:text-base text-[#5D575D]">
                   Test your live preview first. You only pay once you&rsquo;re 100% happy with the final result.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 4: Clean, Production Code Quality */}
+            <div className="rounded-3xl bg-white/90 backdrop-blur-md border border-[#242124]/12 p-7 sm:p-8 shadow-[0_20px_50px_rgba(36,33,36,0.05)] flex flex-col justify-between gap-6 group hover:border-[#DB0F27]/40 transition-colors duration-300">
+              <div className="rounded-2xl bg-[#FAF8F9] border border-[#242124]/10 p-5 space-y-2.5">
+                <div className="flex items-center justify-between font-mono text-[10px] text-[#5D575D]">
+                  <span>CODE QUALITY CHECK</span>
+                  <motion.span
+                    animate={{ opacity: [0.6, 1, 0.6] }}
+                    transition={{ duration: 1.8, repeat: Infinity }}
+                    className="text-[#16A34A] font-semibold"
+                  >
+                    ✓ 99+ LIGHTHOUSE
+                  </motion.span>
+                </div>
+                <div className="flex items-center gap-2 font-mono text-[11px]">
+                  <span className="px-2 py-0.5 rounded bg-white border border-[#242124]/12 text-[#242124]">
+                    TypeScript
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-white border border-[#242124]/12 text-[#242124]">
+                    Clean Architecture
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-[#DB0F27]/10 text-[#DB0F27] font-semibold">
+                    Zero Bloat
+                  </span>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-xl sm:text-2xl font-medium tracking-heading text-[#242124] mb-1.5">
+                  Clean, Production Code Quality
+                </h3>
+                <p className="text-sm sm:text-base text-[#5D575D]">
+                  Fast, maintainable, and scalable code—never slow, bloated templates.
                 </p>
               </div>
             </div>

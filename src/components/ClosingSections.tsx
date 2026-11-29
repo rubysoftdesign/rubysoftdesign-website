@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { TextReveal } from './TextReveal';
 
 const FAQS = [
   {
@@ -35,11 +36,17 @@ export const ClosingSections: React.FC<{ onOpenInquiry: () => void }> = ({
         <div className="max-w-[820px] mx-auto">
           <div className="mb-12 text-center">
             <h2 className="text-3xl sm:text-5xl font-medium leading-[1.08] tracking-heading text-[#242124] mb-4">
-              Common questions.
+              <TextReveal text="Common questions." />
             </h2>
-            <p className="text-base sm:text-lg text-[#5D575D] leading-relaxed">
+            <motion.p
+              initial={{ opacity: 0, filter: 'blur(6px)', y: 10 }}
+              whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="text-base sm:text-lg text-[#5D575D] leading-relaxed"
+            >
               Everything you need to know about our pricing, process, and delivery.
-            </p>
+            </motion.p>
           </div>
 
           <div className="divide-y divide-[#242124]/12 border-y border-[#242124]/12">
@@ -97,11 +104,17 @@ export const ClosingSections: React.FC<{ onOpenInquiry: () => void }> = ({
             </div>
 
             <h2 className="text-3xl sm:text-5xl font-medium leading-[1.08] tracking-display text-[#242124] mb-4">
-              Ready to launch your project?
+              <TextReveal text="Ready to launch your project?" />
             </h2>
-            <p className="text-base sm:text-lg text-[#5D575D] max-w-[540px] mx-auto mb-8">
+            <motion.p
+              initial={{ opacity: 0, filter: 'blur(6px)', y: 10 }}
+              whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="text-base sm:text-lg text-[#5D575D] max-w-[540px] mx-auto mb-8"
+            >
               Start with zero upfront risk. Get a live preview in days and never pay more than ₹10,000.
-            </p>
+            </motion.p>
 
             <button
               type="button"
