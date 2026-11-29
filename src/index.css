@@ -1,0 +1,297 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ruby: #DB0F27;
+  --color-ruby-glow: #FF2A44;
+  --color-charcoal: #242124;
+  --color-obsidian: #060506;
+  --color-dark-surface: #0C0A0C;
+  --color-dark-card: #151215;
+  --color-mist: #F7F5F6;
+  --color-paper: #EFECEE;
+  --color-slate: #5D575D;
+  --color-sage: #9E969E;
+  --color-cyan: #2FD6FF;
+  --color-green: #3EE08A;
+
+  --dot-pitch: 8px;
+  --duration-fast: 0.2s;
+  --duration-base: 0.4s;
+  --duration-slow: 0.8s;
+  --ease-standard: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4CED4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #DB0F27;
+}
+
+/* 8px Persistent Dot-Matrix Surfaces (Unified Hero Light Background Across All Sections) */
+.dot-matrix-dark,
+.dot-matrix-light {
+  background-color: #F4F1F3;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.92) 0%, transparent 65%),
+    radial-gradient(circle at 12% 88%, rgba(47, 214, 255, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 88% 12%, rgba(219, 15, 39, 0.06) 0%, transparent 45%),
+    radial-gradient(rgba(36, 33, 36, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 8px 8px;
+}
+
+/* Seamless Unified Section Transitions */
+.tunnel-dark-to-light,
+.tunnel-light-to-dark {
+  background: transparent;
+}
+
+/* LED Pour-In Keyframes */
+@keyframes led-pour {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-led-pour {
+  opacity: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: led-pour 0.65s var(--ease-out) both;
+}
+
+/* Periodic LED Column Scan Sweep */
+@keyframes led-scan-pulse {
+  0%, 86%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  92% {
+    opacity: 1;
+    filter: brightness(1.85) drop-shadow(0 0 8px rgba(255, 60, 85, 1));
+  }
+}
+
+.led-dot-active {
+  animation: led-scan-pulse 4.5s infinite;
+}
+
+.animate-led-pour.led-dot-active {
+  animation:
+    led-pour 0.65s var(--ease-out) both,
+    led-scan-pulse 4.5s ease-in-out 1.1s infinite;
+}
+
+/* Masked Word Drop Keyframes */
+@keyframes word-drop {
+  0% {
+    transform: translateY(-108%) rotate(-2deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-word-drop {
+  display: inline-block;
+  transform: translateY(-108%);
+  animation: word-drop 0.78s var(--ease-out) forwards;
+}
+
+/* Blinking Cyan Hardware Status Dot */
+@keyframes cyan-status-blink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px #2FD6FF, 0 0 14px rgba(47, 214, 255, 0.6);
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 3px #2FD6FF;
+  }
+}
+
+.hardware-status-led {
+  animation: cyan-status-blink 2.4s ease-in-out infinite;
+}
+
+/* LED Matrix Lights Hover Animation for CTA Buttons */
+@keyframes btn-led-sweep {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 24px 0, 0 0;
+  }
+}
+
+.btn-halftone-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-halftone-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #242124;
+  background-image:
+    radial-gradient(#FF2A44 1.45px, transparent 1.45px),
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 6px 6px, 6px 6px;
+  background-position: 0 0, 3px 3px;
+  clip-path: circle(0% at var(--mouse-x, 50%) var(--mouse-y, 50%));
+  transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path, background-position;
+  z-index: -1;
+}
+
+.btn-halftone-cta:hover {
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 24px rgba(219, 15, 39, 0.45),
+    0 14px 32px rgba(36, 33, 36, 0.22);
+}
+
+.btn-halftone-cta:hover::before {
+  clip-path: circle(160% at var(--mouse-x, 50%) var(--mouse-y, 50%));
+  animation: btn-led-sweep 2.4s linear infinite;
+}
+
+/* Editorial Animated Underline Sweep */
+.editorial-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  transition: background-size 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .editorial-underline,
+.editorial-underline:hover {
+  background-size: 100% 1.5px;
+}
+
+/* Hardware Board 3D Perspective & Bezel (Light Brushed Ceramic Edition) */
+.hardware-bezel {
+  background: linear-gradient(155deg, #FFFFFF 0%, #F2EFF1 100%);
+  border: 1px solid rgba(36, 33, 36, 0.12);
+  box-shadow:
+    0 24px 55px -15px rgba(36, 33, 36, 0.12),
+    0 16px 36px -18px rgba(219, 15, 39, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hardware-bezel:hover {
+  box-shadow:
+    0 30px 68px -12px rgba(36, 33, 36, 0.18),
+    0 22px 48px -14px rgba(219, 15, 39, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+/* Skeleton Shimmer for Week 1 Wireframe */
+@keyframes wireframe-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(36, 33, 36, 0.06) 25%,
+    rgba(219, 15, 39, 0.12) 50%,
+    rgba(36, 33, 36, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: wireframe-shimmer 2.2s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-led-pour,
+  .animate-word-drop,
+  .led-dot-active,
+  .hardware-status-led,
+  .skeleton-shimmer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Responsive Rules Across All Screen Sizes (Mobile, Tablet, Desktop, Wide)
+   ========================================================================== */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Mobile (< 640px) */
+@media (max-width: 639px) {
+  .hardware-bezel {
+    transform: none !important;
+    border-radius: 16px;
+  }
+
+  .btn-halftone-cta {
+    min-height: 44px;
+  }
+}
+
+/* Tablet (640px - 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hardware-bezel {
+    transform: perspective(1000px) rotateY(4deg) rotateX(2deg) !important;
+  }
+}
+
+/* Touch devices: prevent sticky hover states */
+@media (hover: none) {
+  .btn-halftone-cta:hover {
+    transform: none;
+  }
+}
