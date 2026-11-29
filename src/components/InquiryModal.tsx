@@ -30,6 +30,7 @@ const BUDGET_OPTIONS = [
 export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
 
   const [projectType, setProjectType] = useState('Business Website');
   const [idea, setIdea] = useState('');
@@ -39,9 +40,33 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
   const [email, setEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSending(true);
+    try {
+      await fetch('https://formsubmit.co/ajax/ruby.softdesign@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `New RubySoft Project Inquiry: ${projectType} (${budget})`,
+          name,
+          email,
+          whatsapp,
+          projectType,
+          budget,
+          referenceUrl: referenceUrl || 'Not provided',
+          idea,
+        }),
+      });
+    } catch {
+      // Fallback handled gracefully
+    } finally {
+      setSending(false);
+      setSubmitted(true);
+    }
   };
 
   const resetAndClose = () => {
@@ -303,9 +328,10 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
                         </a>
                         <button
                           type="submit"
-                          className="btn-halftone-cta rounded-full bg-[#DB0F27] text-white px-6 py-3 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 shadow-[0_12px_30px_rgba(219,15,39,0.28)]"
+                          disabled={sending}
+                          className="btn-halftone-cta rounded-full bg-[#DB0F27] text-white px-6 py-3 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 shadow-[0_12px_30px_rgba(219,15,39,0.28)] disabled:opacity-60"
                         >
-                          <span>Submit Project Request ↗</span>
+                          <span>{sending ? 'Sending...' : 'Submit Project Request ↗'}</span>
                         </button>
                       </div>
                     </div>

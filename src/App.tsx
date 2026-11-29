@@ -12,7 +12,7 @@ export function App() {
   const [inquiryOpen, setInquiryOpen] = useState(false);
 
   return (
-    <div className="relative min-h-screen w-full dot-matrix-light text-[#242124] selection:bg-[#DB0F27] selection:text-white">
+    <div className="relative min-h-screen w-full max-w-[100vw] overflow-x-hidden dot-matrix-light text-[#242124] selection:bg-[#DB0F27] selection:text-white">
       {/* Unified Hero Interactive Dot-Matrix Canvas Across All Sections */}
       <InteractiveDotCanvas mode="light" className="!fixed inset-0 z-0 opacity-85" />
 

@@ -179,12 +179,23 @@ const WebAppInfographic: React.FC = () => {
       </div>
 
       <motion.div
-        animate={{ opacity: [0.6, 1, 0.6] }}
+        animate={{ opacity: [0.65, 1, 0.65] }}
         transition={{ duration: 2.2, repeat: Infinity }}
         className="rounded-lg bg-[#242124] text-white px-3 py-2 flex items-center justify-between font-mono text-[10px]"
       >
         <span>Booking Confirmed</span>
-        <span className="text-[#3EE08A]">✓ SYNCED</span>
+        <span className="text-[#3EE08A]">✓ SYNCED · 200 OK</span>
+      </motion.div>
+
+      {/* Animated Cursor Selecting Slots */}
+      <motion.div
+        animate={{ x: [24, 140, 140, 24], y: [36, 36, 90, 36], scale: [1, 0.85, 1, 1] }}
+        transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute top-0 left-0 z-20 drop-shadow-sm"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M4 2L20 11L12.5 13.5L10 21L4 2Z" fill="#242124" stroke="#FFFFFF" strokeWidth="1.8" strokeLinejoin="round" />
+        </svg>
       </motion.div>
     </div>
   );
@@ -243,29 +254,41 @@ const CustomSoftwareInfographic: React.FC = () => {
         </motion.div>
       </div>
 
-      <div className="flex items-center justify-between gap-2 my-auto">
+      <div className="relative flex items-center justify-between gap-2 my-auto">
         {['API', 'CORE', 'DB'].map((node, i) => (
           <React.Fragment key={node}>
             <motion.div
               animate={{
                 borderColor: ['rgba(36,33,36,0.12)', '#DB0F27', 'rgba(36,33,36,0.12)'],
+                y: [0, -2, 0],
               }}
               transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.6 }}
-              className="flex-1 rounded-lg bg-white border border-[#242124]/12 py-3 text-center font-mono text-[11px] font-semibold text-[#242124]"
+              className="flex-1 rounded-lg bg-white border border-[#242124]/12 py-3 text-center font-mono text-[11px] font-semibold text-[#242124] shadow-2xs"
             >
               {node}
             </motion.div>
             {i < 2 && (
               <motion.span
-                animate={{ opacity: [0.2, 1, 0.2] }}
+                animate={{ opacity: [0.2, 1, 0.2], x: [-2, 2, -2] }}
                 transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.4 }}
-                className="font-mono text-xs text-[#DB0F27]"
+                className="font-mono text-xs text-[#DB0F27] font-bold"
               >
                 →
               </motion.span>
             )}
           </React.Fragment>
         ))}
+      </div>
+
+      <div className="flex items-center justify-between font-mono text-[10px] text-[#5D575D] bg-white border border-[#242124]/10 rounded-lg px-3 py-1.5">
+        <span>BUILD STATUS</span>
+        <motion.span
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 1.6, repeat: Infinity }}
+          className="text-[#16A34A] font-semibold"
+        >
+          ✓ COMPILED
+        </motion.span>
       </div>
     </div>
   );
