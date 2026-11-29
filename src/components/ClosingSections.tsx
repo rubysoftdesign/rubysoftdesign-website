@@ -131,7 +131,7 @@ export const ClosingSections: React.FC<{ onOpenInquiry: () => void }> = ({
                 onClick={onOpenInquiry}
                 className="hover:text-[#DB0F27] transition-colors"
               >
-                hello@rubysoft.studio
+                ruby.softdesign@gmail.com
               </button>
               <a href="#hero" className="hover:text-[#242124] transition-colors">
                 Back to top ↑
