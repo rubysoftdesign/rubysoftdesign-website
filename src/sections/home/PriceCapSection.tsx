@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { LedHardwareBoard } from './LedHardwareBoard';
-import { TextReveal } from './TextReveal';
+import { LedHardwareBoard } from '../../components/shared/LedHardwareBoard';
+import { TextReveal } from '../../components/shared/TextReveal';
 
 export const PriceCapSection: React.FC<{ onOpenInquiry: () => void }> = ({
   onOpenInquiry,

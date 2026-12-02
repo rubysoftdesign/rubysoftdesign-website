@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { DotMatrixArrow } from './DotMatrixArrow';
+import { DotMatrixArrow } from '../../shared/DotMatrixArrow';
+import { NAV_LINKS } from '../../../constants/navigation';
 
-interface NavigationProps {
+interface HeaderProps {
   onOpenInquiry: () => void;
 }
 
-export const Navigation: React.FC<NavigationProps> = ({ onOpenInquiry }) => {
+export const Header: React.FC<HeaderProps> = ({ onOpenInquiry }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [lang, setLang] = useState<'EN' | 'DE'>('EN');
 
@@ -16,14 +17,7 @@ export const Navigation: React.FC<NavigationProps> = ({ onOpenInquiry }) => {
     e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
   };
 
-  const navLinks = [
-    { label: 'Home', href: '#hero', badge: '01' },
-    { label: 'Services', href: '#services', badge: '02' },
-    { label: 'Price Cap', href: '#price-cap', badge: '03' },
-    { label: 'Why RubySoft', href: '#why-rubysoft', badge: '04' },
-    { label: 'Process', href: '#how-it-works', badge: '05' },
-    { label: 'FAQ', href: '#faq', badge: '06' },
-  ];
+  const navLinks = NAV_LINKS;
 
   return (
     <>

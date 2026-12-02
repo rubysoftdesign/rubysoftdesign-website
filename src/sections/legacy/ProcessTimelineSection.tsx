@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { DotMatrixArrow } from './DotMatrixArrow';
+import { DotMatrixArrow } from '../../components/shared/DotMatrixArrow';
 
 gsap.registerPlugin(ScrollTrigger);
 

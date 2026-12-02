@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { TextReveal } from './TextReveal';
+import { TextReveal } from '../../components/shared/TextReveal';
 
 const PROCESS_STEPS = [
   {

@@ -22,10 +22,21 @@ export const InteractiveDotCanvas: React.FC<InteractiveDotCanvasProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
     let width = 0;
     let height = 0;
+    let rectLeft = 0;
+    let rectTop = 0;
     const pitch = 24;
+    const maxRadius = 95;
+    const maxRadiusSq = maxRadius * maxRadius;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const updateRect = () => {
+      const rect = canvas.getBoundingClientRect();
+      rectLeft = rect.left;
+      rectTop = rect.top;
+    };
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -38,18 +49,17 @@ export const InteractiveDotCanvas: React.FC<InteractiveDotCanvasProps> = ({
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      updateRect();
     };
 
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('scroll', updateRect, { passive: true });
 
     const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mouseRef.current = {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-        active: true,
-      };
+      mouseRef.current.x = e.clientX - rectLeft;
+      mouseRef.current.y = e.clientY - rectTop;
+      mouseRef.current.active = true;
     };
 
     const handleMouseLeave = () => {
@@ -57,27 +67,29 @@ export const InteractiveDotCanvas: React.FC<InteractiveDotCanvasProps> = ({
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('mouseout', handleMouseLeave);
+    window.addEventListener('mouseout', handleMouseLeave, { passive: true });
 
     let time = 0;
-    const render = () => {
-      time += 0.018;
+    let lastFrameTime = 0;
+    let isPaused = document.hidden;
+
+    const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
       const cols = Math.ceil(width / pitch);
       const rows = Math.ceil(height / pitch);
-      const mx = mouseRef.current.x;
-      const my = mouseRef.current.y;
+      const mx = mouseRef.current.active ? mouseRef.current.x : -1000;
+      const my = mouseRef.current.active ? mouseRef.current.y : -1000;
 
       for (let r = 0; r < rows; r++) {
+        const y = r * pitch + pitch / 2;
+        const dy = y - my;
+        const dySq = dy * dy;
+
         for (let c = 0; c < cols; c++) {
           const x = c * pitch + pitch / 2;
-          const y = r * pitch + pitch / 2;
-
           const dx = x - mx;
-          const dy = y - my;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const maxRadius = 95;
+          const distSq = dx * dx + dySq;
 
           // Subtle ambient wave + cursor proximity excitation
           const wave = Math.sin(c * 0.25 + r * 0.2 + time) * 0.5 + 0.5;
@@ -85,8 +97,8 @@ export const InteractiveDotCanvas: React.FC<InteractiveDotCanvasProps> = ({
           let isRuby = false;
           let alpha = mode === 'dark' ? 0.14 + wave * 0.08 : 0.12 + wave * 0.06;
 
-          if (dist < maxRadius) {
-            const factor = 1 - dist / maxRadius;
+          if (distSq < maxRadiusSq) {
+            const factor = 1 - Math.sqrt(distSq) / maxRadius;
             radius = 1.1 + factor * 2.4;
             alpha = Math.min(1, alpha + factor * 0.78);
             if (factor > 0.32) {
@@ -110,15 +122,43 @@ export const InteractiveDotCanvas: React.FC<InteractiveDotCanvasProps> = ({
           ctx.fill();
         }
       }
+    };
+
+    const render = (now: number) => {
+      if (isPaused) return;
+
+      // Throttle to ~30fps to prevent main-thread starvation / ANR
+      if (now - lastFrameTime >= 33) {
+        lastFrameTime = now;
+        time += 0.032;
+        drawFrame();
+      }
 
       animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
+    const handleVisibilityChange = () => {
+      isPaused = document.hidden;
+      if (!isPaused && !prefersReducedMotion) {
+        lastFrameTime = performance.now();
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = requestAnimationFrame(render);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    if (prefersReducedMotion) {
+      drawFrame();
+    } else {
+      animationFrameId = requestAnimationFrame(render);
+    }
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', updateRect);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseout', handleMouseLeave);
     };

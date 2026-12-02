@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { TextReveal } from './TextReveal';
+import { TextReveal } from '../../components/shared/TextReveal';
 
 export const WhyChooseMeSection: React.FC<{ onOpenInquiry: () => void }> = ({
   onOpenInquiry,

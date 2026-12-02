@@ -1,5 +1,5 @@
 import React from 'react';
-import { DotMatrixArrow } from './DotMatrixArrow';
+import { DotMatrixArrow } from '../../components/shared/DotMatrixArrow';
 
 export const CaseStudiesBentoSection: React.FC<{ onOpenInquiry: () => void }> = ({
   onOpenInquiry,

@@ -1,7 +1,7 @@
 import React from 'react';
-import { LedHardwareBoard, MatrixPatternId } from './LedHardwareBoard';
-import { DotMatrixArrow } from './DotMatrixArrow';
-import { InteractiveDotCanvas } from './InteractiveDotCanvas';
+import { LedHardwareBoard, MatrixPatternId } from '../../components/shared/LedHardwareBoard';
+import { DotMatrixArrow } from '../../components/shared/DotMatrixArrow';
+import { InteractiveDotCanvas } from '../../components/shared/InteractiveDotCanvas';
 
 const PROTOCOL_PILLARS: {
   letter: string;

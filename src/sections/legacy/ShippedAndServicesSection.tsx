@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { LedHardwareBoard, MatrixPatternId } from './LedHardwareBoard';
-import { DotMatrixArrow } from './DotMatrixArrow';
+import { LedHardwareBoard, MatrixPatternId } from '../../components/shared/LedHardwareBoard';
+import { DotMatrixArrow } from '../../components/shared/DotMatrixArrow';
 
 const PARTNERS = [
   { name: 'Vanguard AI', tag: 'FINTECH' },

@@ -2,29 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --color-ruby: #DB0F27;
-  --color-ruby-glow: #FF2A44;
-  --color-charcoal: #242124;
-  --color-obsidian: #060506;
-  --color-dark-surface: #0C0A0C;
-  --color-dark-card: #151215;
-  --color-mist: #F7F5F6;
-  --color-paper: #EFECEE;
-  --color-slate: #5D575D;
-  --color-sage: #9E969E;
-  --color-cyan: #2FD6FF;
-  --color-green: #3EE08A;
-
-  --dot-pitch: 8px;
-  --duration-fast: 0.2s;
-  --duration-base: 0.4s;
-  --duration-slow: 0.8s;
-  --ease-standard: cubic-bezier(0.645, 0.045, 0.355, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
 * {
   box-sizing: border-box;
 }

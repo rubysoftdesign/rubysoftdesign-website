@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { DotMatrixArrow } from './DotMatrixArrow';
+import { DotMatrixArrow } from '../shared/DotMatrixArrow';
 
 interface InquiryModalProps {
   isOpen: boolean;

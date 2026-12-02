@@ -2,10 +2,10 @@ import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { LedHardwareBoard } from './LedHardwareBoard';
-import { ServiceInfographicCard, InfographicType } from './ServiceInfographicCard';
-import { InteractiveDotCanvas } from './InteractiveDotCanvas';
-import { TextReveal } from './TextReveal';
+import { LedHardwareBoard } from '../../components/shared/LedHardwareBoard';
+import { ServiceInfographicCard, InfographicType } from '../../components/shared/ServiceInfographicCard';
+import { InteractiveDotCanvas } from '../../components/shared/InteractiveDotCanvas';
+import { TextReveal } from '../../components/shared/TextReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -113,11 +113,15 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
         </div>
 
         {/* Letter-by-Letter Blur Reveal H1 Typography */}
-        <h1 className="max-w-[820px] text-[34px] sm:text-[46px] lg:text-[54px] font-medium leading-[1.06] tracking-display text-[#242124] flex flex-wrap justify-center">
+        <h1 className="max-w-[820px] text-[34px] sm:text-[46px] lg:text-[54px] font-medium leading-[1.06] tracking-display text-[#242124] flex flex-col items-center justify-center">
           <TextReveal
-            text="AI-Powered Software"
-            highlightText="Development"
+            text="AI-Powered"
             delay={0.35}
+          />
+          <TextReveal
+            text=""
+            highlightText="Web Development"
+            delay={0.55}
           />
         </h1>
 
@@ -150,7 +154,7 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
           {/* Right: Service Capability Pills + Hero Action Button */}
           <div className="flex flex-col items-center gap-6">
             <div className="flex flex-wrap items-center justify-center gap-2.5">
-              {['Websites', 'Web Apps', 'Custom Software'].map((item) => (
+              {['Websites', 'Web Apps'].map((item) => (
                 <span
                   key={item}
                   className="rounded-full bg-white/90 border border-[#242124]/12 px-4 py-1.5 font-mono text-xs text-[#242124] shadow-2xs"
