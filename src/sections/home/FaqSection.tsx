@@ -16,15 +16,13 @@ export const FaqSection: React.FC = () => {
           <h2 className="text-3xl sm:text-5xl font-medium leading-[1.08] tracking-heading text-[#242124] mb-4">
             <TextReveal text="Common questions." />
           </h2>
-          <motion.p
-            initial={{ opacity: 0, filter: 'blur(6px)', y: 10 }}
-            whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base sm:text-lg text-[#5D575D] leading-relaxed"
-          >
-            Everything you need to know about our pricing, process, and delivery.
-          </motion.p>
+          <p className="text-base sm:text-lg text-[#5D575D] leading-relaxed">
+            <TextReveal
+              text="Everything you need to know about our pricing, process, and delivery."
+              delay={0.55}
+              charDelay={0.012}
+            />
+          </p>
         </div>
 
         <div className="divide-y divide-[#242124]/12 border-y border-[#242124]/12">

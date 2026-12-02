@@ -16,7 +16,7 @@ export const TextReveal: React.FC<TextRevealProps> = ({
   highlightClassName = 'text-[#DB0F27]',
   className = '',
   delay = 0,
-  charDelay = 0.022,
+  charDelay = 0.036,
 }) => {
   const containerRef = useRef<HTMLSpanElement | null>(null);
   const isInView = useInView(containerRef, { once: true });
@@ -34,16 +34,16 @@ export const TextReveal: React.FC<TextRevealProps> = ({
         return (
           <motion.span
             key={`${wordKey}-${cIdx}`}
-            initial={{ opacity: 0, filter: 'blur(8px)', y: 10 }}
+            initial={{ opacity: 0, filter: 'blur(8px)', y: -10 }}
             animate={
               isInView
                 ? { opacity: 1, filter: 'blur(0px)', y: 0 }
-                : { opacity: 0, filter: 'blur(8px)', y: 10 }
+                : { opacity: 0, filter: 'blur(8px)', y: -10 }
             }
             transition={{
-              duration: 0.45,
+              duration: 0.75,
               delay: currentDelay,
-              ease: [0.16, 1, 0.3, 1],
+              ease: [0.22, 1, 0.36, 1],
             }}
             className="inline-block"
           >

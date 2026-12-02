@@ -25,15 +25,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {
           <h2 className="text-3xl sm:text-5xl font-medium leading-[1.08] tracking-display text-[#242124] mb-4">
             <TextReveal text="Ready to launch your project?" />
           </h2>
-          <motion.p
-            initial={{ opacity: 0, filter: 'blur(6px)', y: 10 }}
-            whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base sm:text-lg text-[#5D575D] max-w-[540px] mx-auto mb-8"
-          >
-            Start with zero upfront risk. Get a live preview in days and never pay more than ₹10,000.
-          </motion.p>
+          <p className="text-base sm:text-lg text-[#5D575D] max-w-[540px] mx-auto mb-8">
+            <TextReveal
+              text="Start with zero upfront risk. Get a live preview in days and never pay more than ₹10,000."
+              delay={0.85}
+              charDelay={0.012}
+            />
+          </p>
 
           <button
             type="button"

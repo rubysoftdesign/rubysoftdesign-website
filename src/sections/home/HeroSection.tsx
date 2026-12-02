@@ -36,25 +36,18 @@ const TUNNEL_STATEMENTS: {
     code: 'RBY-APP // 02',
   },
   {
+    title: 'Online Stores',
+    description:
+      'Online stores, product catalogs, shopping carts and order management.',
+    type: 'ecommerce',
+    code: 'RBY-COM // 03',
+  },
+  {
     title: 'CRM & Management Systems',
     description:
       'Customer management, employee management, inventory and business dashboards.',
     type: 'crm',
-    code: 'RBY-CRM // 03',
-  },
-  {
-    title: 'Custom Software',
-    description:
-      'Unique software solutions built around your business requirements.',
-    type: 'software',
-    code: 'RBY-SYS // 04',
-  },
-  {
-    title: 'E-commerce Websites',
-    description:
-      'Online stores, product catalogs, shopping carts and order management.',
-    type: 'ecommerce',
-    code: 'RBY-COM // 05',
+    code: 'RBY-CRM // 04',
   },
 ];
 
@@ -135,24 +128,29 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
         </p>
 
         {/* Left Hardware LED Pricing Board + Right Capability Pills & Actions */}
-        <div
-          className="mt-6 w-full max-w-[780px] flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10"
-          style={{
-            animation: 'word-drop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.45s backwards',
-          }}
-        >
+        <div className="mt-6 w-full max-w-[780px] flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
           {/* Left: Tilted ₹10,000 Hardware LED Board */}
-          <div className="w-[240px] sm:w-[270px] shrink-0">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.72 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.65, delay: 1.65, ease: [0.16, 1, 0.3, 1] }}
+            className="w-[240px] sm:w-[270px] shrink-0"
+          >
             <LedHardwareBoard
               pattern="10000"
               size="sm"
               caption="Not more than"
               tilt="left"
             />
-          </div>
+          </motion.div>
 
           {/* Right: Service Capability Pills + Hero Action Button */}
-          <div className="flex flex-col items-center gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: -14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 2.25, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col items-center gap-6"
+          >
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               {['Websites', 'Web Apps'].map((item) => (
                 <span
@@ -173,24 +171,8 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
                 <span>Start Your Project ↗</span>
               </button>
             </div>
-          </div>
+          </motion.div>
         </div>
-
-        {/* Animated Mouse Scroll Indicator */}
-        <a
-          href="#services"
-          className="mt-6 inline-flex flex-col items-center gap-1.5 group cursor-pointer"
-          style={{
-            animation: 'word-drop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.85s backwards',
-          }}
-        >
-          <div className="w-6 h-10 rounded-full border-2 border-[#242124]/25 group-hover:border-[#DB0F27] flex justify-center pt-2 transition-colors duration-300">
-            <span className="w-1 h-2 rounded-full bg-[#DB0F27] animate-bounce" />
-          </div>
-          <span className="font-mono text-[11px] uppercase tracking-widest text-[#5D575D] group-hover:text-[#DB0F27] transition-colors">
-            Explore more
-          </span>
-        </a>
 
         {/* 5 Scroll-Driven Service Offerings Paired with LED Infographic Cards */}
         <div
@@ -206,7 +188,7 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
                 className="hero-tunnel-statement grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center"
               >
                 <motion.div
-                  initial={{ opacity: 0, filter: 'blur(8px)', y: 14 }}
+                  initial={{ opacity: 0, filter: 'blur(8px)', y: -18 }}
                   whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}

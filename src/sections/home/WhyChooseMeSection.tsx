@@ -19,15 +19,13 @@ export const WhyChooseMeSection: React.FC<{ onOpenInquiry: () => void }> = ({
             <h2 className="text-3xl sm:text-5xl font-medium leading-[1.08] tracking-heading text-[#242124] mb-4">
               <TextReveal text="Why choose" highlightText="RubySoft" />
             </h2>
-            <motion.p
-              initial={{ opacity: 0, filter: 'blur(8px)', y: 10 }}
-              whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="text-base sm:text-lg text-[#5D575D] leading-relaxed"
-            >
-              Direct developer access, fast turnaround, and zero upfront risk.
-            </motion.p>
+            <p className="text-base sm:text-lg text-[#5D575D] leading-relaxed">
+              <TextReveal
+                text="Direct developer access, fast turnaround, and zero upfront risk."
+                delay={0.65}
+                charDelay={0.012}
+              />
+            </p>
           </div>
 
           {/* 4-Card Bento Grid */}

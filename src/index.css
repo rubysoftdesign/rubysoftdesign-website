@@ -8,7 +8,16 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
   font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Custom Scrollbar */

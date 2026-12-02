@@ -49,15 +49,13 @@ export const HowItWorksSection: React.FC<{ onOpenInquiry: () => void }> = ({
           <h2 className="text-3xl sm:text-5xl font-medium leading-[1.08] tracking-heading text-[#242124] mb-4">
             <TextReveal text="From Your Idea to" highlightText="Reality." />
           </h2>
-          <motion.p
-            initial={{ opacity: 0, filter: 'blur(8px)', y: 10 }}
-            whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base sm:text-lg text-[#5D575D] leading-relaxed"
-          >
-            A simple, transparent process from your idea to launch.
-          </motion.p>
+          <p className="text-base sm:text-lg text-[#5D575D] leading-relaxed">
+            <TextReveal
+              text="A simple, transparent process from your idea to launch."
+              delay={0.85}
+              charDelay={0.012}
+            />
+          </p>
         </div>
 
         {/* 5-Step Process Cards with Animated Micro-Infographics */}
