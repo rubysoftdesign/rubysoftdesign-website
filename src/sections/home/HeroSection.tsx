@@ -6,6 +6,7 @@ import { LedHardwareBoard } from '../../components/shared/LedHardwareBoard';
 import { ServiceInfographicCard, InfographicType } from '../../components/shared/ServiceInfographicCard';
 import { InteractiveDotCanvas } from '../../components/shared/InteractiveDotCanvas';
 import { TextReveal } from '../../components/shared/TextReveal';
+import { DotMatrixArrow } from '../../components/shared/DotMatrixArrow';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,14 +100,15 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
       <InteractiveDotCanvas mode="light" className="opacity-85" />
 
       {/* Main Hero Stage (Fits cleanly in 100vh above the fold) */}
-      <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-12 lg:px-20 pt-6 sm:pt-8 pb-8 min-h-[calc(100vh-73px)] flex flex-col items-center justify-center text-center">
+      <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-12 lg:px-20 flex flex-col items-center text-center">
+        <div className="min-h-[calc(100vh-96px)] w-full flex flex-col items-center justify-center pt-2 pb-12">
         {/* Centered LED Pour-In Ruby R + Gem Matrix Mark */}
         <div className="mb-4 sm:mb-5 scale-90 sm:scale-95">
           <LedHardwareBoard pattern="ruby-r" size="hero" />
         </div>
 
         {/* Letter-by-Letter Blur Reveal H1 Typography */}
-        <h1 className="max-w-[820px] text-[34px] sm:text-[46px] lg:text-[54px] font-medium leading-[1.06] tracking-display text-[#242124] flex flex-col items-center justify-center">
+        <h1 className="max-w-[960px] text-[42px] sm:text-[58px] lg:text-[72px] font-medium leading-[1.04] tracking-display text-[#242124] flex flex-col items-center justify-center">
           <TextReveal
             text="AI-Powered"
             delay={0.35}
@@ -127,28 +129,13 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
           />
         </p>
 
-        {/* Left Hardware LED Pricing Board + Right Capability Pills & Actions */}
-        <div className="mt-6 w-full max-w-[780px] flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
-          {/* Left: Tilted ₹10,000 Hardware LED Board */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.72 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 1.65, ease: [0.16, 1, 0.3, 1] }}
-            className="w-[240px] sm:w-[270px] shrink-0"
-          >
-            <LedHardwareBoard
-              pattern="10000"
-              size="sm"
-              caption="Not more than"
-              tilt="left"
-            />
-          </motion.div>
-
-          {/* Right: Service Capability Pills + Hero Action Button */}
+        {/* Capability Pills & Actions */}
+        <div className="mt-6 w-full max-w-[780px] flex flex-col items-center justify-center">
+          {/* Service Capability Pills + Hero Action Button */}
           <motion.div
             initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 2.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.6, delay: 1.55, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col items-center gap-6"
           >
             <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -162,23 +149,28 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3.5">
+            <div className="flex flex-wrap items-center justify-center gap-3.5">
               <button
                 type="button"
                 onClick={onOpenInquiry}
                 className="btn-halftone-cta group rounded-full bg-[#DB0F27] text-white hover:text-[#242124] px-7 py-3.5 text-sm sm:text-base font-medium tracking-sub flex items-center gap-2 shadow-[0_14px_34px_rgba(219,15,39,0.28)] transition-colors duration-300"
               >
-                <span>Start Your Project ↗</span>
+                <span>Start Your Project</span>
+                <DotMatrixArrow
+                  activeColor="currentColor"
+                  dimColor="rgba(255,255,255,0.28)"
+                />
               </button>
             </div>
           </motion.div>
+        </div>
         </div>
 
         {/* 5 Scroll-Driven Service Offerings Paired with LED Infographic Cards */}
         <div
           id="services"
           ref={statementsRef}
-          className="mt-28 sm:mt-36 w-full max-w-[1040px] flex flex-col gap-20 sm:gap-28 pb-16 text-left"
+          className="mt-16 sm:mt-24 w-full max-w-[1040px] flex flex-col gap-20 sm:gap-28 pb-16 text-left"
         >
           {TUNNEL_STATEMENTS.map((item, i) => {
             const isEven = i % 2 === 1;

@@ -29,6 +29,7 @@ interface LedHardwareBoardProps {
   muted?: boolean;
   minimal?: boolean;
   interactiveScan?: boolean;
+  customPrice?: number;
   className?: string;
 }
 
@@ -167,7 +168,7 @@ function generateBitmap(
       ',': ['0', '0', '0', '0', '0', '1', '1', '1'],
     };
 
-    const val = pattern === '10000' ? 10000 : displayNumber ?? 5000;
+    const val = displayNumber ?? (pattern === '10000' ? 10000 : 5000);
     const formatted =
       (pattern === '10000' ? '₹' : '') + val.toLocaleString('en-IN');
     let totalWidth = 0;
@@ -180,7 +181,7 @@ function generateBitmap(
     for (let i = 0; i < formatted.length; i++) {
       const g = COMPACT_DIGITS[formatted[i]];
       if (g) {
-        stampGlyph(g, 4, cCursor, 4);
+        stampGlyph(g, 4, cCursor, 2);
         cCursor += g[0].length + 1;
       }
     }
@@ -420,6 +421,7 @@ export const LedHardwareBoard: React.FC<LedHardwareBoardProps> = ({
   size = 'md',
   muted = false,
   minimal = false,
+  customPrice,
   className = '',
 }) => {
   const [pulseSeed, setPulseSeed] = useState(0);
@@ -476,10 +478,10 @@ export const LedHardwareBoard: React.FC<LedHardwareBoardProps> = ({
         pattern,
         rows,
         cols,
-        pattern === '5000' ? animatedPrice : undefined,
+        customPrice ?? (pattern === '5000' ? animatedPrice : undefined),
         animFrame
       ),
-    [pattern, rows, cols, animatedPrice, animFrame]
+    [pattern, rows, cols, customPrice, animatedPrice, animFrame]
   );
 
   const tiltTransform =

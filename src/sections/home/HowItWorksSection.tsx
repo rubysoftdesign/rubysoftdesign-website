@@ -35,7 +35,7 @@ const PROCESS_STEPS = [
   },
 ];
 
-export const HowItWorksSection: React.FC<{ onOpenInquiry: () => void }> = ({
+export const HowItWorksSection: React.FC<{ onOpenInquiry?: () => void }> = ({
   onOpenInquiry,
 }) => {
   return (

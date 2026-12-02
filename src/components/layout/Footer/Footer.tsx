@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { TextReveal } from '../../shared/TextReveal';
 
 interface FooterProps {
-  onOpenInquiry: () => void;
+  onOpenInquiry?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {

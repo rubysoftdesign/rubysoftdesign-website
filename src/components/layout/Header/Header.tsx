@@ -4,7 +4,7 @@ import { DotMatrixArrow } from '../../shared/DotMatrixArrow';
 import { NAV_LINKS } from '../../../constants/navigation';
 
 interface HeaderProps {
-  onOpenInquiry: () => void;
+  onOpenInquiry?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({ onOpenInquiry }) => {
@@ -147,7 +147,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenInquiry }) => {
                     type="button"
                     onClick={() => {
                       setMenuOpen(false);
-                      onOpenInquiry();
+                      onOpenInquiry?.();
                     }}
                     className="w-full rounded-full bg-[#DB0F27] hover:bg-[#FF2A44] text-white font-medium text-sm py-3 px-6 flex items-center justify-center gap-2 transition-colors"
                   >

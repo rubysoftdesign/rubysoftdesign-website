@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { TextReveal } from '../../components/shared/TextReveal';
 
-export const WhyChooseMeSection: React.FC<{ onOpenInquiry: () => void }> = ({
+export const WhyChooseMeSection: React.FC<{ onOpenInquiry?: () => void }> = ({
   onOpenInquiry,
 }) => {
   const [approved, setApproved] = useState(true);
