@@ -18,37 +18,63 @@ const HERO_WORDS = [
 
 const TUNNEL_STATEMENTS: {
   title: string;
+  subtitle?: string;
   description: string;
+  tags?: string[];
   type: InfographicType;
   code: string;
 }[] = [
   {
-    title: 'Business Websites',
+    title: 'Website Development',
+    subtitle: 'Beautifully designed. Powerfully developed.',
     description:
-      'Professional websites, landing pages, portfolios and company websites.',
+      'I transform ideas into stunning, functional websites. From business websites to dynamic web platforms, I combine modern design with reliable development to create fast-loading, responsive websites that deliver a seamless experience across all devices.',
+    tags: [
+      'Custom Website Development',
+      'React & Next.js',
+      'Laravel / PHP',
+      'Responsive Design',
+      'Dynamic Websites',
+      'CMS Integration',
+      'API Integration',
+    ],
     type: 'website',
     code: 'RBY-WEB // 01',
   },
   {
-    title: 'Web Applications',
+    title: 'E-Commerce Website',
+    subtitle: 'Online stores that sell 24/7.',
     description:
-      'Interactive platforms, portals, booking systems and custom web apps.',
-    type: 'webapp',
-    code: 'RBY-APP // 02',
-  },
-  {
-    title: 'Online Stores',
-    description:
-      'Online stores, product catalogs, shopping carts and order management.',
+      'I build powerful online stores that make shopping simple and seamless. From product catalogues to secure checkout, every store comes with the essential features you need to manage products, process orders, accept payments, and grow your online business.',
+    tags: [
+      'Custom E-commerce Development',
+      'Shopify Store',
+      'WooCommerce',
+      'Payment Gateway Integration (Razorpay, PhonePe, PayU)',
+      'Product & Inventory Management',
+      'Order & Shipping Integration',
+      'Coupons & Discounts',
+      'GST Invoicing',
+    ],
     type: 'ecommerce',
-    code: 'RBY-COM // 03',
+    code: 'RBY-COM // 02',
   },
   {
-    title: 'CRM & Management Systems',
+    title: 'WordPress Development',
+    subtitle: 'Take control of your website',
     description:
-      'Customer management, employee management, inventory and business dashboards.',
-    type: 'crm',
-    code: 'RBY-CRM // 04',
+      'Manage your website content without technical knowledge or developer assistance. I create flexible WordPress websites that make it easy to update pages, publish blogs, manage images, and grow your online presence.',
+    tags: [
+      'Custom WordPress Development',
+      'Elementor / Gutenberg',
+      'Business Websites',
+      'WooCommerce Integration',
+      'Blog Management',
+      'Plugin Integration',
+      'Website Security',
+    ],
+    type: 'wordpress',
+    code: 'RBY-WP // 03',
   },
 ];
 
@@ -110,12 +136,12 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
         {/* Letter-by-Letter Blur Reveal H1 Typography */}
         <h1 className="max-w-[960px] text-[42px] sm:text-[58px] lg:text-[72px] font-medium leading-[1.04] tracking-display text-[#242124] flex flex-col items-center justify-center">
           <TextReveal
-            text="AI Powered"
+            text="A Web Design Studio"
             delay={0.35}
           />
           <TextReveal
             text=""
-            highlightText="Software Development"
+            highlightText="That Gets Results."
             delay={0.55}
           />
         </h1>
@@ -123,7 +149,7 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
         {/* Subheadline */}
         <p className="mt-3 max-w-[640px] text-sm sm:text-lg text-[#5D575D] leading-relaxed">
           <TextReveal
-            text="From stunning websites to powerful web applications, we build digital solutions that help your business move forward."
+            text="I design and develop beautiful, high-performing websites that strengthen your online presence, engage your audience, and help your business grow."
             delay={0.95}
             charDelay={0.005}
           />
@@ -138,17 +164,6 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
             transition={{ duration: 0.6, delay: 1.55, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col items-center gap-6"
           >
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              {['Websites', 'Web Apps'].map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full bg-white/90 border border-[#242124]/12 px-4 py-1.5 font-mono text-xs text-[#242124] shadow-2xs"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-
             <div className="flex flex-wrap items-center justify-center gap-3.5">
               <button
                 type="button"
@@ -191,9 +206,39 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
                   <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.1] tracking-heading text-[#242124] mb-3">
                     <TextReveal text={item.title} className="!justify-start" />
                   </h2>
-                  <p className="text-base sm:text-xl text-[#5D575D] leading-relaxed max-w-[520px]">
+                  {item.subtitle && (
+                    <p className="text-base sm:text-lg font-medium text-[#DB0F27] mb-2.5">
+                      {item.subtitle}
+                    </p>
+                  )}
+                  <p className="text-base sm:text-lg text-[#5D575D] leading-relaxed max-w-[540px]">
                     {item.description}
                   </p>
+                  {item.tags && item.tags.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full bg-white/90 border border-[#242124]/12 px-3 py-1 font-mono text-[11px] text-[#242124] shadow-2xs"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <div className="mt-6">
+                    <button
+                      type="button"
+                      onClick={onOpenInquiry}
+                      className="btn-halftone-cta group rounded-full bg-[#DB0F27] text-white hover:text-[#242124] px-6 py-3 text-sm font-medium tracking-sub inline-flex items-center gap-2 shadow-[0_10px_24px_rgba(219,15,39,0.22)] transition-colors duration-300"
+                    >
+                      <span>Get a Quote</span>
+                      <DotMatrixArrow
+                        activeColor="currentColor"
+                        dimColor="rgba(255,255,255,0.28)"
+                      />
+                    </button>
+                  </div>
                 </motion.div>
 
                 <div

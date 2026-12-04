@@ -181,7 +181,7 @@ function generateBitmap(
     for (let i = 0; i < formatted.length; i++) {
       const g = COMPACT_DIGITS[formatted[i]];
       if (g) {
-        stampGlyph(g, 4, cCursor, 2);
+        stampGlyph(g, 4, cCursor, 4);
         cCursor += g[0].length + 1;
       }
     }
