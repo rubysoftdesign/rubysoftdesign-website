@@ -4,14 +4,16 @@ import { TextReveal } from '../../shared/TextReveal';
 
 interface FooterProps {
   onOpenInquiry?: () => void;
+  hideCta?: boolean;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenInquiry, hideCta = false }) => {
   return (
     <footer className="relative z-10 w-full pt-12 pb-12 px-5 sm:px-12 lg:px-20">
       <div className="max-w-[1100px] mx-auto">
         {/* Bold Closing CTA Card */}
-        <div className="rounded-[32px] bg-white/90 backdrop-blur-md border border-[#242124]/12 p-8 sm:p-14 text-center shadow-[0_30px_80px_-20px_rgba(36,33,36,0.12)] mb-12">
+        {!hideCta && (
+          <div className="rounded-[32px] bg-white/90 backdrop-blur-md border border-[#242124]/12 p-8 sm:p-14 text-center shadow-[0_30px_80px_-20px_rgba(36,33,36,0.12)] mb-12">
           <div className="inline-flex items-center gap-2 rounded-full bg-[#16A34A]/10 border border-[#16A34A]/25 px-4 py-1.5 mb-6">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3EE08A] opacity-75" />
@@ -41,6 +43,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {
             <span>Start Your Project ↗</span>
           </button>
         </div>
+        )}
 
         {/* Clean 1-Row Footer */}
         <div className="pt-6 border-t border-[#242124]/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#5D575D]">
@@ -61,7 +64,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {
               onClick={onOpenInquiry}
               className="hover:text-[#DB0F27] transition-colors"
             >
-              ruby.softdesign@gmail.com
+              info@rubysoft.in
             </button>
             <a href="#hero" className="hover:text-[#242124] transition-colors">
               Back to top ↑

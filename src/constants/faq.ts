@@ -5,10 +5,6 @@ export interface FaqItem {
 
 export const FAQS: FaqItem[] = [
   {
-    q: 'Is ₹10,000 really the maximum price?',
-    a: 'Yes. Every accepted project—whether a business website, web app, CRM, or e-commerce store—is capped at ₹10,000 (typically ₹5,000–₹9,999) with zero hidden fees.',
-  },
-  {
     q: 'Do I have to pay anything upfront?',
     a: 'No. You review the completed website or web app on a live preview link, request any refinements, and pay only after you are 100% satisfied.',
   },

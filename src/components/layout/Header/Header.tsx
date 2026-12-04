@@ -5,9 +5,10 @@ import { NAV_LINKS } from '../../../constants/navigation';
 
 interface HeaderProps {
   onOpenInquiry?: () => void;
+  onNavigate?: (path: string) => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenInquiry }) => {
+export const Header: React.FC<HeaderProps> = ({ onOpenInquiry, onNavigate }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [lang, setLang] = useState<'EN' | 'DE'>('EN');
 
@@ -25,7 +26,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenInquiry }) => {
       <header className="fixed top-0 left-0 right-0 z-40 w-full px-5 sm:px-12 lg:px-20 py-4 flex items-center justify-between gap-4 text-[#242124] bg-[#FAF8F9]/90 backdrop-blur-md border-b border-[#242124]/[0.07]">
         {/* Left: RubySoft Brand Logo */}
         <a
-          href="#hero"
+          href="/"
+          onClick={(e) => {
+            if (onNavigate) {
+              e.preventDefault();
+              onNavigate('/');
+            }
+          }}
           className="group flex items-center gap-3.5 focus:outline-none shrink-0"
         >
           <div className="relative h-10 px-2.5 rounded-lg bg-white border border-[#242124]/10 flex items-center justify-center overflow-hidden shadow-xs group-hover:border-[#DB0F27] transition-all duration-300">
@@ -46,6 +53,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenInquiry }) => {
             <a
               key={item.href}
               href={item.href}
+              onClick={(e) => {
+                if (onNavigate && window.location.pathname !== '/') {
+                  e.preventDefault();
+                  onNavigate('/');
+                  setTimeout(() => {
+                    document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' });
+                  }, 100);
+                }
+              }}
               className="px-4 py-1.5 rounded-full text-xs font-medium text-[#5D575D] hover:text-[#242124] hover:bg-[#242124]/[0.06] transition-all duration-200"
             >
               {item.label}
@@ -157,7 +173,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenInquiry }) => {
                 </div>
 
                 <div className="flex items-center justify-between font-mono text-xs text-[#5D575D]">
-                  <span>HELLO@RUBYSOFT.STUDIO</span>
+                  <span>INFO@RUBYSOFT.IN</span>
                   <span>BERLIN · SAN FRANCISCO · BENGALURU</span>
                 </div>
               </div>

@@ -110,12 +110,12 @@ export const HeroSection: React.FC<{ onOpenInquiry?: () => void }> = ({
         {/* Letter-by-Letter Blur Reveal H1 Typography */}
         <h1 className="max-w-[960px] text-[42px] sm:text-[58px] lg:text-[72px] font-medium leading-[1.04] tracking-display text-[#242124] flex flex-col items-center justify-center">
           <TextReveal
-            text="AI-Powered"
+            text="AI Powered"
             delay={0.35}
           />
           <TextReveal
             text=""
-            highlightText="Web Development"
+            highlightText="Software Development"
             delay={0.55}
           />
         </h1>

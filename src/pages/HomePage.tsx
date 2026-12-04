@@ -6,20 +6,26 @@ import { WhyChooseMeSection } from '../sections/home/WhyChooseMeSection';
 import { HowItWorksSection } from '../sections/home/HowItWorksSection';
 import { FaqSection } from '../sections/home/FaqSection';
 
-export const HomePage: React.FC = () => {
+interface HomePageProps {
+  onNavigate?: (path: string) => void;
+}
+
+export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
+  const goToContact = onNavigate ? () => onNavigate('/contact') : undefined;
+
   return (
-    <MainLayout>
+    <MainLayout onNavigate={onNavigate}>
       {/* Hero Stage + Service Infographic Sections */}
-      <HeroSection />
+      <HeroSection onOpenInquiry={goToContact} />
 
       {/* Transparent ₹10,000 Price Cap LED Section */}
-      <PriceCapSection />
+      <PriceCapSection onOpenInquiry={goToContact} />
 
       {/* Why Choose Me: Bento Grid */}
-      <WhyChooseMeSection />
+      <WhyChooseMeSection onOpenInquiry={goToContact} />
 
       {/* Our Working Process: 5-Step Flow */}
-      <HowItWorksSection />
+      <HowItWorksSection onOpenInquiry={goToContact} />
 
       {/* Interactive FAQ Accordion */}
       <FaqSection />

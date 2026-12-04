@@ -10,6 +10,7 @@ interface PricingTier {
   tag: string;
   title: string;
   price: number;
+  carePrice: string;
   description: string;
   features: string[];
   featured?: boolean;
@@ -21,6 +22,7 @@ const PRICING_TIERS: PricingTier[] = [
     tag: '01 // STARTER',
     title: 'Business Website',
     price: 4999,
+    carePrice: '₹299/mo',
     description:
       'High-converting company websites, landing pages, and brand portfolios.',
     features: [
@@ -35,6 +37,7 @@ const PRICING_TIERS: PricingTier[] = [
     tag: '02 // POPULAR',
     title: 'E-commerce Store',
     price: 7999,
+    carePrice: '₹599/mo',
     description:
       'Complete online stores with product catalogs, cart, and order management.',
     features: [
@@ -43,13 +46,13 @@ const PRICING_TIERS: PricingTier[] = [
       'Order & inventory dashboard',
       'Mobile-first storefront UI',
     ],
-    featured: true,
   },
   {
     id: 'web-applications',
     tag: '03 // FULL-STACK',
     title: 'Web Applications',
     price: 9999,
+    carePrice: '₹799/mo',
     description:
       'Custom dashboards, SaaS tools, CRMs, and business workflow platforms.',
     features: [
@@ -125,13 +128,19 @@ export const PriceCapSection: React.FC<{ onOpenInquiry?: () => void }> = ({
                 </p>
 
                 {/* LED Lights Price Display Inside Card */}
-                <div className="mb-6">
+                <div className="mb-3">
                   <LedHardwareBoard
                     pattern="10000"
                     customPrice={tier.price}
                     size="sm"
                     tilt="none"
                   />
+                </div>
+
+                {/* Optional Care & Hosting Charge */}
+                <div className="mb-6 flex items-center justify-between rounded-xl bg-[#FAF8F9] border border-[#242124]/10 px-3.5 py-2 font-mono text-xs">
+                  <span className="text-[#5D575D]">Optional Care &amp; Hosting</span>
+                  <span className="font-medium text-[#242124]">{tier.carePrice}</span>
                 </div>
 
                 {/* Feature List */}
