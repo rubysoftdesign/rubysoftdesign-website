@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 export type MatrixPatternId =
   | 'ruby-r'
@@ -18,7 +18,13 @@ export type MatrixPatternId =
   | 'info-webapp'
   | 'info-crm'
   | 'info-ecommerce'
-  | 'handshake';
+  | 'handshake'
+  | 'heading-process'
+  | 'heading-build'
+  | 'heading-price'
+  | 'heading-trust'
+  | 'heading-faq'
+  | 'heading-cta';
 
 interface LedHardwareBoardProps {
   pattern: MatrixPatternId;
@@ -28,6 +34,7 @@ interface LedHardwareBoardProps {
   size?: 'sm' | 'md' | 'lg' | 'hero';
   muted?: boolean;
   minimal?: boolean;
+  frameless?: boolean;
   interactiveScan?: boolean;
   customPrice?: number;
   className?: string;
@@ -408,6 +415,123 @@ function generateBitmap(
         if (ch === '2') setPixel(2 + r, 2 + c, 2);
       });
     });
+  } else if (pattern === 'heading-process') {
+    // 3-step ascending signal bars + play arrow
+    const icon = [
+      '000000000000000',
+      '000000000022000',
+      '000000000022200',
+      '000000000022220',
+      '000001110022222',
+      '000001110022220',
+      '011101110022200',
+      '011101110022000',
+      '011101110000000',
+      '011101110000000',
+    ];
+    icon.forEach((line, r) => {
+      line.split('').forEach((ch, c) => {
+        if (ch === '1') setPixel(2 + r, 4 + c, 1);
+        if (ch === '2') setPixel(2 + r, 4 + c, 2);
+      });
+    });
+  } else if (pattern === 'heading-build') {
+    // Code brackets </>
+    const icon = [
+      '000000002200000',
+      '000110002200110',
+      '001100022000011',
+      '011000022000001',
+      '110000220000001',
+      '011000220000011',
+      '001100220000110',
+      '000110000011000',
+    ];
+    icon.forEach((line, r) => {
+      line.split('').forEach((ch, c) => {
+        if (ch === '1') setPixel(3 + r, 4 + c, 1);
+        if (ch === '2') setPixel(3 + r, 4 + c, 2);
+      });
+    });
+  } else if (pattern === 'heading-price') {
+    // Tilted Price Tag with top-right loop and $ inside
+    const icon = [
+      '00000000002222000',
+      '00000000022002200',
+      '00000011112000220',
+      '00000110002200220',
+      '00001100001122200',
+      '00011002220110000',
+      '00110022022011000',
+      '01100002200001100',
+      '01100022022001100',
+      '00110002220011000',
+      '00011000000110000',
+      '00001100001100000',
+      '00000110011000000',
+      '00000011110000000',
+    ];
+    icon.forEach((line, r) => {
+      line.split('').forEach((ch, c) => {
+        if (ch === '1') setPixel(r, 3 + c, 1);
+        if (ch === '2') setPixel(r, 3 + c, 2);
+      });
+    });
+  } else if (pattern === 'heading-trust') {
+    // Crisp Checkmark
+    const icon = [
+      '000000000000022',
+      '000000000000222',
+      '000000000002220',
+      '000000000022200',
+      '022000000222000',
+      '022200002220000',
+      '002220022200000',
+      '000222222000000',
+      '000022220000000',
+    ];
+    icon.forEach((line, r) => {
+      line.split('').forEach((ch, c) => {
+        if (ch === '2') setPixel(3 + r, 4 + c, 2);
+      });
+    });
+  } else if (pattern === 'heading-faq') {
+    // Question Mark ?
+    const icon = [
+      '000222222000',
+      '002222222200',
+      '022000002220',
+      '000000022200',
+      '000002220000',
+      '000022200000',
+      '000022200000',
+      '000000000000',
+      '000022200000',
+      '000022200000',
+    ];
+    icon.forEach((line, r) => {
+      line.split('').forEach((ch, c) => {
+        if (ch === '2') setPixel(2 + r, 5 + c, 2);
+      });
+    });
+  } else if (pattern === 'heading-cta') {
+    // Diagonal Launch Arrow ↗
+    const icon = [
+      '000002222222',
+      '000000002222',
+      '000000022222',
+      '000000222022',
+      '000002220022',
+      '000022200022',
+      '000222000000',
+      '002220000000',
+      '022200000000',
+    ];
+    icon.forEach((line, r) => {
+      line.split('').forEach((ch, c) => {
+        if (ch === '2') setPixel(3 + r, 5 + c, 2);
+      });
+    });
   }
 
   return grid;
@@ -421,10 +545,28 @@ export const LedHardwareBoard: React.FC<LedHardwareBoardProps> = ({
   size = 'md',
   muted = false,
   minimal = false,
+  frameless = false,
   customPrice,
   className = '',
 }) => {
   const [pulseSeed, setPulseSeed] = useState(0);
+  const framelessRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!frameless || !framelessRef.current) return;
+    const el = framelessRef.current;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setPulseSeed((s) => s + 1);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [frameless]);
   const [animatedPrice, setAnimatedPrice] = useState(5000);
   const [animFrame, setAnimFrame] = useState(0);
 
@@ -491,19 +633,26 @@ export const LedHardwareBoard: React.FC<LedHardwareBoardProps> = ({
       ? 'perspective(1100px) rotateY(-10deg) rotateX(4deg) rotateZ(1.5deg)'
       : 'none';
 
-  // Hero logo mark is frameless pure dot-matrix on light background
-  if (isHero) {
+  // Hero logo mark (or frameless icon) is pure dot-matrix on light background without a card
+  if (isHero || frameless) {
+    const svgWidth = isHero ? 204 : isSmall ? 220 : 260;
+    const svgHeight = isHero ? 204 : isSmall ? 146 : 172;
     return (
       <div
+        ref={frameless ? framelessRef : undefined}
         className={`relative inline-flex items-center justify-center select-none group cursor-pointer ${className}`}
         onClick={() => setPulseSeed((s) => s + 1)}
         title="Click to pulse RubySoft LED Matrix"
       >
         {/* Ambient ruby halo behind hero matrix */}
-        <div className="absolute -inset-8 rounded-full bg-[#DB0F27]/12 blur-3xl opacity-85 group-hover:opacity-100 transition-opacity duration-500" />
+        <div
+          className={`absolute rounded-full bg-[#DB0F27]/12 blur-3xl opacity-85 group-hover:opacity-100 transition-opacity duration-500 ${
+            isHero ? '-inset-8' : '-inset-4'
+          }`}
+        />
         <svg
-          width="204"
-          height="204"
+          width={svgWidth}
+          height={svgHeight}
           viewBox={`0 0 ${cols * 10} ${rows * 10}`}
           className="relative z-10 overflow-visible"
         >

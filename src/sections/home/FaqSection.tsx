@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { TextReveal } from '../../components/shared/TextReveal';
+import { LedHardwareBoard } from '../../components/shared/LedHardwareBoard';
 import { FAQS } from '../../constants/faq';
 
 export const FaqSection: React.FC = () => {
@@ -13,6 +14,9 @@ export const FaqSection: React.FC = () => {
     >
       <div className="max-w-[820px] mx-auto">
         <div className="mb-12 text-center">
+          <div className="flex justify-center mb-4">
+            <LedHardwareBoard pattern="heading-faq" size="sm" frameless />
+          </div>
           <h2 className="text-3xl sm:text-5xl font-medium leading-[1.08] tracking-heading text-[#242124] mb-4">
             <TextReveal text="Common questions." />
           </h2>

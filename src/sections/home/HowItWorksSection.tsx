@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { TextReveal } from '../../components/shared/TextReveal';
+import { LedHardwareBoard } from '../../components/shared/LedHardwareBoard';
 
 const PROCESS_STEPS = [
   {
@@ -46,6 +47,9 @@ export const HowItWorksSection: React.FC<{ onOpenInquiry?: () => void }> = ({
       <div className="max-w-[1140px] mx-auto">
         {/* Section Header */}
         <div className="max-w-[740px] mx-auto text-center mb-14">
+          <div className="flex justify-center mb-4">
+            <LedHardwareBoard pattern="heading-process" size="sm" frameless />
+          </div>
           <h2 className="text-3xl sm:text-5xl font-medium leading-[1.08] tracking-heading text-[#242124] mb-4">
             <TextReveal text="From Your Idea to" highlightText="Reality." />
           </h2>

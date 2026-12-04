@@ -28,6 +28,9 @@ export const PriceCapSection: React.FC<{ onOpenInquiry?: () => void }> = ({
       <div className="max-w-[1160px] mx-auto">
         {/* Section Heading */}
         <div className="max-w-[740px] mx-auto text-center mb-10">
+          <div className="flex justify-center mb-4">
+            <LedHardwareBoard pattern="heading-price" size="sm" frameless />
+          </div>
           <h2 className="text-3xl sm:text-5xl font-medium leading-[1.08] tracking-heading text-[#242124] mb-4">
             <TextReveal text="RubySoft" highlightText="Pricing Plans." />
           </h2>
