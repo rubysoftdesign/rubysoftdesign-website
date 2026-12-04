@@ -1,3 +1,11 @@
+export interface PricingPlanVariant {
+  id: string;
+  label: string;
+  price: number;
+  description: string;
+  features: string[];
+}
+
 export interface PricingPlan {
   id: string;
   title: string;
@@ -7,6 +15,7 @@ export interface PricingPlan {
   priceSuffix?: string;
   description: string;
   features: string[];
+  variants?: PricingPlanVariant[];
 }
 
 export interface PricingCategory {
@@ -25,7 +34,7 @@ export const PRICING_CATEGORIES: PricingCategory[] = [
       {
         id: 'wordpress-website',
         title: 'WordPress Website',
-        badge: 'Theme-based',
+        badge: 'Theme / Custom',
         price: 9999,
         description:
           'Perfect for small businesses looking for an affordable website.',
@@ -40,6 +49,45 @@ export const PRICING_CATEGORIES: PricingCategory[] = [
           'Basic SEO setup',
           'SSL certificate',
           '30 days technical support',
+        ],
+        variants: [
+          {
+            id: 'theme',
+            label: 'Theme',
+            price: 9999,
+            description:
+              'Perfect for small businesses looking for an affordable website.',
+            features: [
+              'WordPress installation and setup',
+              'Ready-made theme installation',
+              'Up to 5 pages',
+              'Basic theme customisation',
+              'Mobile responsive design',
+              'Contact form',
+              'WhatsApp integration',
+              'Basic SEO setup',
+              'SSL certificate',
+              '30 days technical support',
+            ],
+          },
+          {
+            id: 'custom',
+            label: 'Custom',
+            price: 14999,
+            description:
+              'A bespoke WordPress design tailored to your brand and layout needs.',
+            features: [
+              'Custom WordPress theme design',
+              'Elementor / Gutenberg custom blocks',
+              'Up to 8 pages',
+              'Tailored layouts and sections',
+              'Mobile responsive design',
+              'Contact form & WhatsApp integration',
+              'On-page SEO optimisation',
+              'SSL certificate & security setup',
+              '45 days technical support',
+            ],
+          },
         ],
       },
       {

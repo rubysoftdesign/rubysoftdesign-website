@@ -14,6 +14,9 @@ export const PriceCapSection: React.FC<{ onOpenInquiry?: () => void }> = ({
   onOpenInquiry,
 }) => {
   const [activeCategoryId, setActiveCategoryId] = useState<'website' | 'ecommerce'>('website');
+  const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({
+    'wordpress-website': 'theme',
+  });
   const activeCategory =
     PRICING_CATEGORIES.find((c) => c.id === activeCategoryId) ?? PRICING_CATEGORIES[0];
 
@@ -70,7 +73,15 @@ export const PriceCapSection: React.FC<{ onOpenInquiry?: () => void }> = ({
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12"
           >
-            {activeCategory.plans.map((plan) => (
+            {activeCategory.plans.map((plan) => {
+              const activeVariant = plan.variants?.find(
+                (v) => v.id === (selectedVariants[plan.id] ?? plan.variants?.[0]?.id)
+              );
+              const displayPrice = activeVariant?.price ?? plan.price;
+              const displayDescription = activeVariant?.description ?? plan.description;
+              const displayFeatures = activeVariant?.features ?? plan.features;
+
+              return (
               <div
                 key={plan.id}
                 className={`relative rounded-[28px] bg-white/90 backdrop-blur-md p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
@@ -80,7 +91,7 @@ export const PriceCapSection: React.FC<{ onOpenInquiry?: () => void }> = ({
                 }`}
               >
                 <div>
-                  {/* Top Badge */}
+                  {/* Top Badge + Optional Variant Switcher */}
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span
                       className={`font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
@@ -91,10 +102,37 @@ export const PriceCapSection: React.FC<{ onOpenInquiry?: () => void }> = ({
                     >
                       {plan.badge ?? 'Standard'}
                     </span>
-                    {plan.priceSuffix && (
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#5D575D]">
-                        Starting Price
-                      </span>
+                    {plan.variants ? (
+                      <div className="inline-flex items-center p-0.5 rounded-full bg-[#242124]/6 border border-[#242124]/10">
+                        {plan.variants.map((variant) => {
+                          const isSelected = activeVariant?.id === variant.id;
+                          return (
+                            <button
+                              key={variant.id}
+                              type="button"
+                              onClick={() =>
+                                setSelectedVariants((prev) => ({
+                                  ...prev,
+                                  [plan.id]: variant.id,
+                                }))
+                              }
+                              className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] transition-colors ${
+                                isSelected
+                                  ? 'bg-[#DB0F27] text-white'
+                                  : 'text-[#5D575D] hover:text-[#242124]'
+                              }`}
+                            >
+                              {variant.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      plan.priceSuffix && (
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#5D575D]">
+                          Starting Price
+                        </span>
+                      )
                     )}
                   </div>
 
@@ -103,14 +141,14 @@ export const PriceCapSection: React.FC<{ onOpenInquiry?: () => void }> = ({
                     {plan.title}
                   </h3>
                   <p className="text-sm text-[#5D575D] leading-relaxed mb-5">
-                    {plan.description}
+                    {displayDescription}
                   </p>
 
                   {/* LED Hardware Price Board */}
                   <div className="mb-6">
                     <LedHardwareBoard
                       pattern="10000"
-                      customPrice={plan.price}
+                      customPrice={displayPrice}
                       caption={plan.priceSuffix ? 'Starting from' : 'Fixed package'}
                       size="sm"
                       tilt="none"
@@ -119,7 +157,7 @@ export const PriceCapSection: React.FC<{ onOpenInquiry?: () => void }> = ({
 
                   {/* Feature List */}
                   <ul className="space-y-2 mb-8">
-                    {plan.features.map((feature) => (
+                    {displayFeatures.map((feature) => (
                       <li
                         key={feature}
                         className="flex items-start gap-2.5 text-sm text-[#242124]"
@@ -150,7 +188,8 @@ export const PriceCapSection: React.FC<{ onOpenInquiry?: () => void }> = ({
                   />
                 </button>
               </div>
-            ))}
+              );
+            })}
           </motion.div>
         </AnimatePresence>
 
